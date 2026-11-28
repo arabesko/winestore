@@ -433,8 +433,9 @@ img {
     font-size: 26px;
 }
 
-/* Checkout button */
-#checkout-button {
+/* Checkout and Place Order buttons */
+#checkout-button,
+#place-order-button {
     background-color: #c9a66b;
     color: #191415;
     border: none;
@@ -445,14 +446,16 @@ img {
     cursor: pointer;
 }
 
-/* Checkout button hover effect */
-#checkout-button:hover {
+/* Button hover effect */
+#checkout-button:hover,
+#place-order-button:hover {
     background-color: #e0bf85;
 }
 
-/* Checkout button hover effect */
-#checkout-button:hover {
-    background-color: #e0bf85;
+/* Disabled Place Order button */
+#place-order-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* Remove product button */

@@ -3,7 +3,6 @@ const loginForm = document.getElementById("loginForm");
 
 // Listen for the form submission
 loginForm.addEventListener("submit", async (event) => {
-
     // Prevent the page from reloading
     event.preventDefault();
 

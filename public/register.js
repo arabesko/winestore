@@ -1,4 +1,3 @@
-
 // Get the registration form
 const registerForm = document.getElementById("registerForm");
 
@@ -21,7 +20,6 @@ registerForm.addEventListener("submit", async (event) => {
     }
 
     try {
-
         // Send the user information to the server
         const response = await fetch("/api/register", {
             method: "POST",

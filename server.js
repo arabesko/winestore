@@ -14,11 +14,10 @@ const session = require("express-session");
 // Create the Express application
 const app = express();
 
-// Allow Express to receive and process JSON data
-// sent from the registration form
+// Allow Express to receive and process JSON request bodies
 app.use(express.json());
 
-// Configure user sessions
+// Configure user sessions to keep the users logged and keep shopping basket while they navigate
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -30,33 +29,32 @@ app.use(session({
     }
 }));
 
-const PORT = 3000;
+//Server port used por app.listen()
+const PORT = 3000; 
 
-// Serve static frontend files from the public folder
+//To have accesss to the public files of the website, such as HTML, CSS, and JavaScript files
 app.use(express.static("public"));
 
 // Get all products from the database
 app.get("/api/products", (req, res) => {
-
     db.query("SELECT * FROM products", (error, results) => {
-
         if (error) {
             return res.status(500).json({
                 message: "Error loading products"
             });
         }
-
-        res.json(results);
+        res.json(results); // Send data before the function ends
     });
-
 });
 
 // Create a route to register new users
 app.post("/api/register", async (req, res) => {
     // Receive the user information from the form
-    const name = req.body.name;
-    const email = req.body.email;
-    const password = req.body.password;
+    const body = req.body || {};
+
+    const name = body.name;
+    const email = body.email;
+    const password = body.password;
 
     // Check that all fields are strings
     if (typeof name !== "string" ||
@@ -89,10 +87,10 @@ app.post("/api/register", async (req, res) => {
         });
     }
 
-    // Check the minimum password length
+    // Check the minimum and maximum password length
     if (password.length < 8 || password.length > 15) {
         return res.status(400).json({
-            message: "Password must have at least 8 characters and less than 15 characters"
+            message: "Password must be between 8 and 15 characters"
         });
     }
 
@@ -115,16 +113,13 @@ app.post("/api/register", async (req, res) => {
 
     // Insert the new user into the database
     db.query(sql, [name.trim(), email.trim(), hashedPassword], (error) => {
-        
         // Check if the email is already registered
-        if (error && error.code === "ER_DUP_ENTRY") {
-            return res.status(409).json({
-                message: "Email already registered"
-            });
-        }
-
-        // Check for database errors
         if (error) {
+            if (error.code === "ER_DUP_ENTRY") {
+                return res.status(409).json({
+                    message: "Email already registered"
+                });
+            }
             return res.status(500).json({
                 message: "Error registering user"
             });
@@ -134,16 +129,16 @@ app.post("/api/register", async (req, res) => {
         res.status(201).json({
             message: "Registration successful"
         });
-
     });
-
 });
 
 // Create a route to authenticate users
 app.post("/api/login", (req, res) => {
-
     // Receive the login credentials
-    const { email, password } = req.body || {};
+    const body = req.body || {};
+
+    const email = body.email;
+    const password = body.password;
 
     // Check that both credentials are strings
     if (typeof email !== "string" || typeof password !== "string") {
@@ -220,16 +215,12 @@ app.post("/api/login", (req, res) => {
             res.status(200).json({
                 message: "Login successful"
             });
-
         });
-
     });
-
 });
 
 // Check if the user is authenticated
 app.get("/api/session", (req, res) => {
-
     // Check if an active user session exists
     if (req.session.userId) {
         return res.json({
@@ -456,6 +447,34 @@ app.post("/api/basket/remove", (req, res) => {
     });
 
 });
+
+// Create a route to confirm the order
+app.post("/api/checkout", (req, res) => {
+
+    // Check if the user is authenticated
+    if (!req.session.userId) {
+        return res.status(401).json({
+            message: "Please log in to place an order"
+        });
+    }
+
+    // Check if the basket is empty
+    if (req.session.basket.length === 0) {
+        return res.status(400).json({
+            message: "Your basket is empty"
+        });
+    }
+
+    // Clear the shopping basket
+    req.session.basket = [];
+
+    // Confirm the simulated order
+    res.status(200).json({
+        message: "Order placed successfully!"
+    });
+
+});
+
 
 // Start the Express server
 app.listen(PORT, () => {
