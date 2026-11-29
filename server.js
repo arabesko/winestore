@@ -194,7 +194,7 @@ app.post("/api/login", (req, res) => {
             });
         }
 
-        // Generate a new session after authentication
+        // Generate a new session after authentication and store the user information in the session
         req.session.regenerate((error) => {
 
             // Check for session errors
@@ -208,7 +208,7 @@ app.post("/api/login", (req, res) => {
             req.session.userId = user.id;
             req.session.userName = user.name;
 
-            // Initialise an empty shopping basket
+            // Initialise an empty shopping basket array
             req.session.basket = [];
 
             // Confirm successful authentication
@@ -221,7 +221,7 @@ app.post("/api/login", (req, res) => {
 
 // Check if the user is authenticated
 app.get("/api/session", (req, res) => {
-    // Check if an active user session exists
+    // The user was logged
     if (req.session.userId) {
         return res.json({
             loggedIn: true,
@@ -229,19 +229,17 @@ app.get("/api/session", (req, res) => {
         });
     }
 
-    // Return the status for an unauthenticated user
+    // Any user is logged
     res.json({
         loggedIn: false
     });
-
 });
 
-// Create a route to log out users
+// Create a route to log out users, is called from session.js when the user clicks on the logout link
 app.post("/api/logout", (req, res) => {
 
     // Destroy the current user session
     req.session.destroy((error) => {
-
         // Check for session destruction errors
         if (error) {
             return res.status(500).json({
@@ -249,7 +247,7 @@ app.post("/api/logout", (req, res) => {
             });
         }
 
-        // Remove the session cookie from the browser
+        // Remove the session cookie from the browser, connect.sid is the cookie of express-session
         res.clearCookie("connect.sid");
 
         // Confirm successful logout

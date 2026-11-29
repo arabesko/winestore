@@ -2,17 +2,42 @@
 
 body {
     margin: 0;
-    background-color: #181214;
-    color: #f2eee8;
+    color: #E8DCC8;
     font-family: Arial, sans-serif;
     line-height: 1.6;
-}
 
+    /* Wine cellar background */
+    background-color: #171310;
+    background-image: linear-gradient(rgba(23, 19, 16, 0.75),
+            rgba(23, 19, 16, 0.75)), url("images/wineBackground.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
 
 header {
     padding: 24px 16px;
     text-align: center;
     border-bottom: 1px solid #d4af6a;
+}
+
+/* Navigation bar design */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: rgba(23, 19, 16, 0.65);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid #c9a66b55;
+    border-radius: 12px;
+
+    padding: 8px;
+    max-width: 800px;
+    margin: 20px auto;
 }
 
 /* General links */
@@ -56,18 +81,24 @@ h2 {
 /* Footer decoration */
 footer {
     padding: 16px;
-    background-color: #10090b;
+    background-color: #100C09;
     text-align: center;
 }
 
 
 /******** HOME PAGE *********/
 
-/* Image Guys drinkiing settings*/
+/* Main Image settings*/
 img {
     width: 100%;
     height: 50%;
     margin-top: 20px;
+}
+
+/* Home image border */
+.home-image {
+    border: 3px solid #c9a66b44;
+    border-radius: 20px;
 }
 
 .imageoption {
@@ -85,6 +116,16 @@ img {
     border-radius: 10px;
 
     transition: transform 0.3s ease;
+
+    flex: 1;
+    height: 200px;
+
+    /* Glass effect */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+
+    /* Soft shadow */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.50);
 }
 
 .option:hover {
@@ -98,17 +139,6 @@ img {
     justify-content: center;
     align-items: center;
 }
-
-.option {
-    flex: 1;
-    height: 200px;
-
-    /* Glass Effect. */
-    background: rgba(170, 92, 92, 0.08);
-    backdrop-filter: blur(12px);
-}
-
-
 
 /********** COCKTAIL & WINE PAGE **********/
 
@@ -232,9 +262,10 @@ img {
     margin-top: 24px;
     padding: 12px 20px;
     border: none;
+
     /*ugly border*/
     border-radius: 5px;
-    background-color: #d4af6a;
+    background-color: #d4af6a7c;
     color: #181214;
     font: inherit;
     cursor: pointer;
@@ -243,7 +274,6 @@ img {
 .booking-form button:hover {
     background-color: #6c5f44;
 }
-
 
 
 /* PRODUCT CATALOGUE */
@@ -257,15 +287,28 @@ img {
 
 /* Style each product card */
 #products .product {
-    background-color: #241b1d;
-    border: 1px solid #c9a66b;
-    border-radius: 10px;
+    /* Glass effect */
+    background-color: rgba(73, 48, 36, 0.35);
+    backdrop-filter: blur(8px);
+
+    border: 1px solid #c9a66b51;
+    border-radius: 20px;
     padding: 20px;
     text-align: center;
 
-    /* Arrange the content vertically */
+    /* Arrange the content vertically  and button on the bottom*/
     display: flex;
     flex-direction: column;
+
+    /* Smooth card animation */
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Product card hover effect */
+#products .product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(201, 166, 107, 0.3);
 }
 
 /* Keep all wine images at a consistent size */
@@ -329,7 +372,7 @@ img {
     max-width: 450px;
     margin: 40px auto;
     padding: 30px;
-    background-color: #241b1d;
+    background-color: #492e247b;
     border: 1px solid #c9a66b;
     border-radius: 10px;
 }
@@ -363,7 +406,7 @@ img {
     width: 100%;
     box-sizing: border-box;
     padding: 12px;
-    background-color: #1a1415;
+    background-color: #211914;
     color: white;
     border: 1px solid #c9a66b;
     border-radius: 5px;
@@ -374,7 +417,7 @@ img {
 #registerForm button,
 #loginForm button {
     background-color: #d9b77a;
-    color: #1a1415;
+    color: #211914;
     border: none;
     border-radius: 5px;
     padding: 12px;
@@ -400,8 +443,8 @@ img {
     display: flex;
     align-items: center;
     gap: 25px;
-    background-color: #241b1d;
-    border: 1px solid #c9a66b;
+    background-color: #4930247e;
+    border: 1px solid #c9a66b67;
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
